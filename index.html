@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog UMKM Desa Asempapak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#beranda" id="judul">UMKM Desa</a>
+<nav aria-label="Menu utama">
+<a href="#beranda" data-tab="beranda">Beranda</a>
+<a href="#umkm" data-tab="umkm">Daftar UMKM</a>
+<a href="#tentang" data-tab="tentang">Tentang</a>
+</nav></div></header>
+
+<section id="beranda" class="tab"><div class="wrap hero">
+<h1>Produk lokal <span class="nama-desa">desa kami</span></h1>
+<p>Kumpulan usaha warga dalam satu tempat. Kenali usahanya, lihat produknya, lalu pesan langsung lewat WhatsApp.</p>
+<a class="lanjut" href="#umkm">Lihat daftar UMKM</a>
+</div></section>
+
+<section id="umkm" class="tab" hidden>
+<div class="tools" id="alat-pencarian"><div class="wrap">
+<input id="cari" type="search" placeholder="Cari usaha atau produk" aria-label="Cari usaha atau produk">
+<div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+</div></div>
+<main><div class="wrap">
+<div id="daftar" class="grid" aria-live="polite"></div>
+<div id="detail-umkm" class="detail-umkm" hidden></div>
+<div id="info" class="info">Memuat data…</div>
+</div></main>
+</section>
+
+<section id="tentang" class="tab" hidden><div class="wrap prosa">
+<h1>Tentang situs ini</h1>
+<h2>Latar belakang</h2>
+<p>Banyak usaha warga <span class="nama-desa">desa kami</span> belum punya media promosi online. Situs ini mengumpulkan semua UMKM desa dalam satu katalog agar mudah ditemukan.</p>
+<h2>Tujuan</h2>
+<ul>
+<li>Memperkenalkan usaha dan produk lokal kepada lebih banyak orang.</li>
+<li>Memudahkan pembeli memesan langsung ke penjual.</li>
+<li>Memberi pihak desa cara mudah memperbarui data lewat Google Sheets.</li>
+</ul>
+<h2>Cara memesan</h2>
+<ol>
+<li>Buka Daftar UMKM, lalu cari usaha atau produk yang diinginkan.</li>
+<li>Klik tombol WhatsApp pada kartu usaha. Chat ke penjual terbuka dengan pesan yang sudah terisi.</li>
+<li>Sepakati jumlah, pembayaran, dan pengambilan atau pengiriman langsung dengan penjual.</li>
+</ol>
+<p>Situs ini hanya katalog dan tidak memproses pembayaran.</p>
+<h2>Untuk pelaku UMKM</h2>
+<p>Ingin usaha ditambahkan atau data produk diubah? Hubungi pihak desa atau tim KKN di [isi nomor atau kontak admin].</p>
+<h2>Pengelola</h2>
+<p>Dibuat oleh Tim KKN [isi nama kampus dan tahun] bersama pemerintah <span class="nama-desa">desa kami</span>.</p>
+</div></section>
+<footer id="foot"></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
