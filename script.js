@@ -167,6 +167,26 @@ function pilihTab(){
   });
   window.scrollTo(0,0);
 }
+ function setMenuBuka(buka, pindahFokus){
+   const mobile=window.matchMedia("(max-width: 600px)").matches;
+   const terbuka=mobile&&buka;
+   const menu=$("menu-utama"), tombol=$("nav-toggle");
+   document.body.classList.toggle("menu-terbuka",terbuka);
+   tombol.setAttribute("aria-expanded",String(terbuka));
+   tombol.setAttribute("aria-label",terbuka?"Tutup menu":"Buka menu");
+   $("nav-scrim").hidden=!terbuka;
+   if(mobile){
+     menu.setAttribute("aria-hidden",String(!terbuka));
+     if(terbuka) menu.removeAttribute("inert");
+     else menu.setAttribute("inert","");
+   } else {
+     menu.removeAttribute("aria-hidden");
+     menu.removeAttribute("inert");
+   }
+   if(pindahFokus){
+     $(terbuka?"nav-close":"nav-toggle").focus();
+   }
+ }
  $("daftar").addEventListener("click",e=>{
   const tombol=e.target.closest(".pilih-umkm");
   if(tombol) bukaDetail(tombol.dataset.id);
@@ -174,6 +194,18 @@ function pilihTab(){
  $("detail-umkm").addEventListener("click",e=>{
   if(e.target.closest(".kembali")) kembaliDaftar();
 });
+ const menuMobile=window.matchMedia("(max-width: 600px)");
+ $("nav-toggle").addEventListener("click",()=>setMenuBuka(!document.body.classList.contains("menu-terbuka"),true));
+ $("nav-close").addEventListener("click",()=>setMenuBuka(false,true));
+ $("nav-scrim").addEventListener("click",()=>setMenuBuka(false,true));
+ $("menu-utama").addEventListener("click",e=>{
+   if(menuMobile.matches&&e.target.closest("a")) setMenuBuka(false,true);
+ });
+ document.addEventListener("keydown",e=>{
+   if(e.key==="Escape"&&document.body.classList.contains("menu-terbuka")) setMenuBuka(false,true);
+ });
+ window.addEventListener("resize",()=>setMenuBuka(false,false));
+ setMenuBuka(false,false);
 window.addEventListener("hashchange",pilihTab);
 $("cari").addEventListener("input",tampil);
 pilihTab();

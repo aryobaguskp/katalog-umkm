@@ -10,6 +10,7 @@ h1,h2,h3{font-family:Bitter,Georgia,serif;margin:0;line-height:1.25}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:#cfe3cf;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:600;font-size:15px}
 nav a[aria-current="page"]{background:#fff;color:var(--hijau)}
+.nav-toggle,.nav-close,.nav-scrim{display:none}
 #beranda{min-height:100vh;background:var(--latar-beranda) center/cover no-repeat}
 .hero{padding:72px 16px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;color:#fff}
 .hero h1{font-size:clamp(28px,6vw,44px);max-width:20ch}
@@ -64,10 +65,17 @@ footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
 
 @media(max-width:600px){
   .top{padding:10px 12px}
-  .bar{flex-direction:column;align-items:stretch;gap:8px}
+  .top{position:sticky;top:0;z-index:30}
+  .bar{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
   .brand{font-size:18px}
-  nav{width:100%;justify-content:space-between;gap:4px}
-  nav a{flex:1;text-align:center;padding:8px 5px;font-size:14px}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:21px;cursor:pointer}
+  nav#menu-utama{position:fixed;top:0;left:0;z-index:32;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(82vw,320px);height:100vh;height:100dvh;padding:18px;background:var(--hijau);box-shadow:8px 0 24px rgba(0,0,0,.2);overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+  body.menu-terbuka nav#menu-utama{transform:translateX(0);visibility:visible}
+  nav#menu-utama a{padding:12px;border-radius:8px;color:#e3efe3;font-size:16px}
+  nav#menu-utama a[aria-current="page"]{background:#fff;color:var(--hijau)}
+  .nav-close{display:inline-flex;align-items:center;justify-content:center;align-self:flex-end;width:44px;height:44px;margin-bottom:8px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+  .nav-scrim{position:fixed;inset:0;z-index:31;display:block;width:100%;height:100%;border:0;background:rgba(0,0,0,.45)}
+  body.menu-terbuka{overflow:hidden}
   #beranda,.hero{min-height:100svh}
   .hero{padding:56px 20px}
   .hero p{font-size:16px}
