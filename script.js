@@ -130,10 +130,12 @@ function bukaDetail(id){
   $("info").hidden=true;
   $("detail-umkm").innerHTML='<button class="kembali" type="button">← Kembali ke daftar UMKM</button>'+kartu(umkmTerpilih);
   $("detail-umkm").hidden=false;
+  document.body.classList.add("detail-mode");
   window.scrollTo(0,0);
 }
 function kembaliDaftar(){
   umkmTerpilih=null;
+  document.body.classList.remove("detail-mode");
   $("detail-umkm").hidden=true;
   $("detail-umkm").innerHTML="";
   $("alat-pencarian").hidden=false;

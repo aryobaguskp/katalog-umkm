@@ -93,3 +93,6 @@ footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
   .aksi{flex-direction:column;padding:0 12px 12px}
   .hg{font-size:13px}
 }
+
+body.detail-mode main{padding-bottom:8px}
+body.detail-mode footer{padding-top:8px}
