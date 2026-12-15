@@ -53,9 +53,18 @@ function gviz(tab){
   return "https://docs.google.com/spreadsheets/d/"+encodeURIComponent(CONFIG.SHEET_ID)+"/gviz/tq?headers=1&tqx=out:csv&sheet="+encodeURIComponent(tab);
 }
 async function ambil(url){
-  const res=await fetch(url,{cache:"no-store"});
-  if(!res.ok) throw new Error("HTTP "+res.status);
-  return parseCSV(await res.text());
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    const res=await fetch(url,{cache:"no-store",signal:controller.signal});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    return parseCSV(await res.text());
+  }catch(e){
+    if(e&&e.name==="AbortError") throw new Error("Waktu habis saat memuat data.");
+    throw e;
+  }finally{
+    clearTimeout(timeout);
+  }
 }
 function nomorWA(n){
   n=String(n||"").replace(/\D/g,"");
@@ -76,8 +85,10 @@ function linkMaps(u){
 
 function kartuProduk(p,u){
   const ada=!/^(tidak|habis|no|false|0)$/i.test(p.tersedia||"ya");
+  const foto=fotoAman(p.foto_url);
   const waProduk=ada?linkWA(u.wa,"Halo "+u.nama+", saya ingin memesan "+p.nama+"."):"";
-  return '<article class="card kartu-menu"><div class="isi"><span class="kat">Menu</span><h3>'+esc(p.nama)+'</h3>'+
+  return '<article class="card kartu-menu"><div class="foto menu-foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(p.nama)+'" loading="lazy">':'<i class="fa-solid fa-utensils" aria-hidden="true"></i>')+'</div>'+
+    '<div class="isi"><span class="kat">Menu</span><h3>'+esc(p.nama)+'</h3>'+
     (p.deskripsi?'<p class="desk">'+esc(p.deskripsi)+'</p>':'')+
     '<div class="menu-meta"><span class="hg">'+rupiah(p.harga)+'</span>'+(ada?"":'<span class="habis">Habis</span>')+'</div></div>'+
     (waProduk?'<div class="aksi"><a class="btn b-wa" href="'+esc(waProduk)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan menu ini</a></div>':'')+
@@ -97,17 +108,15 @@ function kartu(u){
     '<div class="aksi">'+(waUmum?'<a class="btn b-wa" href="'+esc(waUmum)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>':'')+
     '<a class="btn b-map" href="'+esc(linkMaps(u))+'" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lokasi</a></div></article>'+
     '<section class="menu-section" aria-label="Menu makanan dan minuman"><h2>Menu makanan &amp; minuman</h2>'+
-    (menu?'<div class="menu-grid">'+menu+'</div>':'<p class="desk">Produk belum diisi.</p>')+'</section>';
+    (menu?'<div class="menu-carousel">'+menu+'</div>':'<p class="desk">Produk belum diisi.</p>')+'</section>';
 }
 
 function kartuRingkas(u){
   const foto=fotoAman(u.foto_url);
-  const prods=DATA.produk.filter(p=>p.umkm_id===u.id);
   return '<article class="card kartu-ringkas">'+
     '<div class="foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(u.nama)+'" loading="lazy">':esc((u.nama||"?")[0]))+'</div>'+
     '<div class="isi"><span class="kat">'+esc(u.kategori)+'</span><h2>'+esc(u.nama)+'</h2>'+
     (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+'</div>'+
-    (prods.length?'<section class="menu-preview" aria-label="Daftar menu '+esc(u.nama)+'"><h3>Menu makanan &amp; minuman</h3><div class="menu-carousel">'+prods.map(p=>kartuProduk(p,u)).join("")+'</div></section>':'<p class="produk-kosong">Produk belum diisi.</p>')+
     '<div class="aksi"><button class="btn b-map pilih-umkm" type="button" data-id="'+esc(u.id)+'">Lihat informasi lengkap</button></div></article>';
 }
 

@@ -39,14 +39,11 @@ main{padding:20px 16px 48px}
 .detail-umkm{max-width:1040px;margin:0 auto}
 .menu-section{margin-top:24px}
 .menu-section>h2{font-size:24px;margin:0 0 12px}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
-.menu-preview{min-width:0;padding:0 16px 16px}
-.menu-preview h3{font:700 16px "Nunito Sans",system-ui,sans-serif;margin:0 0 8px}
+.menu-foto{aspect-ratio:4/3;font-size:32px}
 .menu-carousel{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .menu-carousel>.kartu-menu{flex:0 0 220px;scroll-snap-align:start}
 .kartu-menu h3{font-size:19px}
 .menu-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.produk-kosong{margin:0 16px 16px;color:var(--abu);font-size:14px}
 .kembali{border:0;background:none;color:var(--hijau2);padding:0 0 16px;font:600 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
 .pilih-umkm{width:100%;border:0;cursor:pointer;font:600 14px "Nunito Sans",system-ui,sans-serif}
 .alamat,.desk{margin:0;font-size:14px;color:var(--abu)}
