@@ -97,17 +97,8 @@ function kartuProduk(p,u){
 
 function kartu(u){
   const prods=DATA.produk.filter(p=>p.umkm_id===u.id);
-  const foto=fotoAman(u.foto_url);
   const menu=prods.map(p=>kartuProduk(p,u)).join("");
-  const waUmum=linkWA(u.wa,"Halo "+u.nama+", saya melihat katalog UMKM "+CONFIG.NAMA_DESA+" dan ingin bertanya.");
-  return '<article class="card">'+
-    '<div class="foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(u.nama)+'" loading="lazy">':esc((u.nama||"?")[0]))+'</div>'+
-    '<div class="isi"><span class="kat">'+esc(u.kategori)+'</span><h2>'+esc(u.nama)+'</h2>'+
-    (u.alamat?'<p class="alamat"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> '+esc(u.alamat)+'</p>':'')+
-    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+'</div>'+
-    '<div class="aksi">'+(waUmum?'<a class="btn b-wa" href="'+esc(waUmum)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>':'')+
-    '<a class="btn b-map" href="'+esc(linkMaps(u))+'" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lokasi</a></div></article>'+
-    '<section class="menu-section" aria-label="Menu makanan dan minuman"><h2>Menu makanan &amp; minuman</h2>'+
+  return '<section class="menu-section" aria-label="Menu makanan dan minuman"><h2>Menu makanan &amp; minuman</h2>'+
     (menu?'<div class="menu-carousel">'+menu+'</div>':'<p class="desk">Produk belum diisi.</p>')+'</section>';
 }
 
