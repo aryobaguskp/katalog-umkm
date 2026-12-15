@@ -74,31 +74,40 @@ function linkMaps(u){
   return linkAman(u.maps_url)||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(u.nama+" "+(u.alamat||"")+" "+CONFIG.NAMA_DESA);
 }
 
+function kartuProduk(p,u){
+  const ada=!/^(tidak|habis|no|false|0)$/i.test(p.tersedia||"ya");
+  const waProduk=ada?linkWA(u.wa,"Halo "+u.nama+", saya ingin memesan "+p.nama+"."):"";
+  return '<article class="card kartu-menu"><div class="isi"><span class="kat">Menu</span><h3>'+esc(p.nama)+'</h3>'+
+    (p.deskripsi?'<p class="desk">'+esc(p.deskripsi)+'</p>':'')+
+    '<div class="menu-meta"><span class="hg">'+rupiah(p.harga)+'</span>'+(ada?"":'<span class="habis">Habis</span>')+'</div></div>'+
+    (waProduk?'<div class="aksi"><a class="btn b-wa" href="'+esc(waProduk)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan menu ini</a></div>':'')+
+    '</article>';
+}
+
 function kartu(u){
   const prods=DATA.produk.filter(p=>p.umkm_id===u.id);
   const foto=fotoAman(u.foto_url);
-  const baris=prods.map(p=>{
-    const ada=!/^(tidak|habis|no|false|0)$/i.test(p.tersedia||"ya");
-    const aksi=ada?"":'<span class="habis">Habis</span>';
-    return '<li><span class="pn">'+esc(p.nama)+(p.deskripsi?'<small>'+esc(p.deskripsi)+'</small>':'')+'</span><span class="hg">'+rupiah(p.harga)+'</span>'+aksi+'</li>';
-  }).join("");
+  const menu=prods.map(p=>kartuProduk(p,u)).join("");
   const waUmum=linkWA(u.wa,"Halo "+u.nama+", saya melihat katalog UMKM "+CONFIG.NAMA_DESA+" dan ingin bertanya.");
   return '<article class="card">'+
     '<div class="foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(u.nama)+'" loading="lazy">':esc((u.nama||"?")[0]))+'</div>'+
     '<div class="isi"><span class="kat">'+esc(u.kategori)+'</span><h2>'+esc(u.nama)+'</h2>'+
     (u.alamat?'<p class="alamat"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> '+esc(u.alamat)+'</p>':'')+
-    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+
-    (baris?'<h3 class="menu-title">Menu &amp; harga</h3><ul>'+baris+'</ul>':'<p class="desk">Produk belum diisi.</p>')+'</div>'+
+    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+'</div>'+
     '<div class="aksi">'+(waUmum?'<a class="btn b-wa" href="'+esc(waUmum)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>':'')+
-    '<a class="btn b-map" href="'+esc(linkMaps(u))+'" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lokasi</a></div></article>';
+    '<a class="btn b-map" href="'+esc(linkMaps(u))+'" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lokasi</a></div></article>'+
+    '<section class="menu-section" aria-label="Menu makanan dan minuman"><h2>Menu makanan &amp; minuman</h2>'+
+    (menu?'<div class="menu-grid">'+menu+'</div>':'<p class="desk">Produk belum diisi.</p>')+'</section>';
 }
 
 function kartuRingkas(u){
   const foto=fotoAman(u.foto_url);
+  const prods=DATA.produk.filter(p=>p.umkm_id===u.id);
   return '<article class="card kartu-ringkas">'+
     '<div class="foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(u.nama)+'" loading="lazy">':esc((u.nama||"?")[0]))+'</div>'+
     '<div class="isi"><span class="kat">'+esc(u.kategori)+'</span><h2>'+esc(u.nama)+'</h2>'+
     (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+'</div>'+
+    (prods.length?'<section class="menu-preview" aria-label="Daftar menu '+esc(u.nama)+'"><h3>Menu makanan &amp; minuman</h3><div class="menu-carousel">'+prods.map(p=>kartuProduk(p,u)).join("")+'</div></section>':'<p class="produk-kosong">Produk belum diisi.</p>')+
     '<div class="aksi"><button class="btn b-map pilih-umkm" type="button" data-id="'+esc(u.id)+'">Lihat informasi lengkap</button></div></article>';
 }
 
