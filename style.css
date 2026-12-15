@@ -98,7 +98,8 @@ body.detail-mode main{padding-bottom:8px}
 body.detail-mode footer{padding-top:8px}
 
 @media(max-width:600px){
-  body.detail-mode .menu-carousel{padding-bottom:4px}
+  body.detail-mode .menu-carousel{padding-bottom:0;scrollbar-width:thin}
+  body.detail-mode .menu-carousel::-webkit-scrollbar{height:4px}
   body.detail-mode main{padding-bottom:0}
   body.detail-mode footer{padding-top:0}
 }
