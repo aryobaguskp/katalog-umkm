@@ -93,7 +93,9 @@ function kartuProduk(p,u){
     (p.deskripsi?'<p class="desk">'+esc(p.deskripsi)+'</p>':'')+
     '<div class="menu-meta"><span class="hg">'+rupiah(p.harga)+'</span>'+(ada?"":'<span class="habis">Habis</span>')+'</div></div>'+
     (waProduk?'<div class="aksi"><a class="btn b-wa" href="'+esc(waProduk)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan menu ini</a></div>'+
-    '<div class="lokasi-umkm"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><span>Lokasi UMKM</span><a href="'+esc(lokasi)+'" target="_blank" rel="noopener">'+esc(u.alamat||"Lihat di Google Maps")+'</a></div></div>':'')+
+    '<div class="lokasi-umkm"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><span>Lokasi UMKM</span>'+
+    (u.alamat?'<p class="alamat">'+esc(u.alamat)+'</p>':'')+
+    '<a href="'+esc(lokasi)+'" target="_blank" rel="noopener">Buka di Google Maps</a></div></div>':'')+
     '</article>';
 }
 
