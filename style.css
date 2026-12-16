@@ -57,9 +57,6 @@ li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid
 .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:9px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
 .b-wa{background:var(--wa);color:#fff}
 .b-map{border:1px solid var(--hijau2);color:var(--hijau)}
-.lokasi-umkm{display:flex;align-items:center;margin:0 16px 16px}
-.lokasi-umkm a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--garis);border-radius:8px;color:var(--hijau2);font-size:20px;text-decoration:none}
-.lokasi-umkm a:hover{background:var(--kertas)}
 .info{padding:40px 0;text-align:center;color:var(--abu)}
 footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
 
