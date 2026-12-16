@@ -57,6 +57,12 @@ li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid
 .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:9px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
 .b-wa{background:var(--wa);color:#fff}
 .b-map{border:1px solid var(--hijau2);color:var(--hijau)}
+.lokasi-umkm{display:flex;align-items:flex-start;gap:10px;margin:0 16px 16px;padding-top:12px;border-top:1px solid var(--garis);color:var(--abu);font-size:13px}
+.lokasi-umkm>i{margin-top:3px;color:var(--gula)}
+.lokasi-umkm div{display:flex;flex-direction:column;min-width:0}
+.lokasi-umkm span{font-weight:600;color:var(--teks)}
+.lokasi-umkm a{color:var(--hijau2);text-decoration:none;overflow-wrap:anywhere}
+.lokasi-umkm a:hover{text-decoration:underline}
 .info{padding:40px 0;text-align:center;color:var(--abu)}
 footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
 

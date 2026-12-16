@@ -86,12 +86,14 @@ function linkMaps(u){
 function kartuProduk(p,u){
   const ada=!/^(tidak|habis|no|false|0)$/i.test(p.tersedia||"ya");
   const foto=fotoAman(p.foto_url);
-  const waProduk=ada?linkWA(u.wa,"Halo "+u.nama+", saya ingin memesan "+p.nama+"."):"";
+  const lokasi=linkMaps(u);
+  const waProduk=ada?linkWA(u.wa,"Halo "+u.nama+", saya ingin memesan "+p.nama+". Lokasi UMKM: "+lokasi):"";
   return '<article class="card kartu-menu"><div class="foto menu-foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(p.nama)+'" loading="lazy">':'<i class="fa-solid fa-utensils" aria-hidden="true"></i>')+'</div>'+
     '<div class="isi"><span class="kat">Menu</span><h3>'+esc(p.nama)+'</h3>'+
     (p.deskripsi?'<p class="desk">'+esc(p.deskripsi)+'</p>':'')+
     '<div class="menu-meta"><span class="hg">'+rupiah(p.harga)+'</span>'+(ada?"":'<span class="habis">Habis</span>')+'</div></div>'+
-    (waProduk?'<div class="aksi"><a class="btn b-wa" href="'+esc(waProduk)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan menu ini</a></div>':'')+
+    (waProduk?'<div class="aksi"><a class="btn b-wa" href="'+esc(waProduk)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan menu ini</a></div>'+
+    '<div class="lokasi-umkm"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><span>Lokasi UMKM</span><a href="'+esc(lokasi)+'" target="_blank" rel="noopener">'+esc(u.alamat||"Lihat di Google Maps")+'</a></div></div>':'')+
     '</article>';
 }
 
@@ -107,7 +109,8 @@ function kartuRingkas(u){
   return '<article class="card kartu-ringkas">'+
     '<div class="foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(u.nama)+'" loading="lazy">':esc((u.nama||"?")[0]))+'</div>'+
     '<div class="isi"><span class="kat">'+esc(u.kategori)+'</span><h2>'+esc(u.nama)+'</h2>'+
-    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+'</div>'+
+    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+
+    (u.alamat?'<p class="alamat"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> '+esc(u.alamat)+'</p>':'')+'</div>'+
     '<div class="aksi"><button class="btn b-map pilih-umkm" type="button" data-id="'+esc(u.id)+'">Lihat informasi lengkap</button></div></article>';
 }
 
