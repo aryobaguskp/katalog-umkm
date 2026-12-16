@@ -80,22 +80,20 @@ function rupiah(h){
   return n>0?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n):esc(h);
 }
 function linkMaps(u){
-  return linkAman(u.maps_url)||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(u.nama+" "+(u.alamat||"")+" "+CONFIG.NAMA_DESA);
+  return linkAman(u.maps_url)||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(u.nama+" "+CONFIG.NAMA_DESA);
 }
 
 function kartuProduk(p,u){
   const ada=!/^(tidak|habis|no|false|0)$/i.test(p.tersedia||"ya");
   const foto=fotoAman(p.foto_url);
   const lokasi=linkMaps(u);
-  const waProduk=ada?linkWA(u.wa,"Halo "+u.nama+", saya ingin memesan "+p.nama+". Lokasi UMKM: "+lokasi):"";
+  const waProduk=ada?linkWA(u.wa,"Halo "+u.nama+", saya ingin memesan "+p.nama+"."):"";
   return '<article class="card kartu-menu"><div class="foto menu-foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(p.nama)+'" loading="lazy">':'<i class="fa-solid fa-utensils" aria-hidden="true"></i>')+'</div>'+
     '<div class="isi"><span class="kat">Menu</span><h3>'+esc(p.nama)+'</h3>'+
     (p.deskripsi?'<p class="desk">'+esc(p.deskripsi)+'</p>':'')+
     '<div class="menu-meta"><span class="hg">'+rupiah(p.harga)+'</span>'+(ada?"":'<span class="habis">Habis</span>')+'</div></div>'+
     (waProduk?'<div class="aksi"><a class="btn b-wa" href="'+esc(waProduk)+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan menu ini</a></div>'+
-    '<div class="lokasi-umkm"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><span>Lokasi UMKM</span>'+
-    (u.alamat?'<p class="alamat">'+esc(u.alamat)+'</p>':'')+
-    '<a href="'+esc(lokasi)+'" target="_blank" rel="noopener">Buka di Google Maps</a></div></div>':'')+
+    '<div class="lokasi-umkm"><a href="'+esc(lokasi)+'" target="_blank" rel="noopener" aria-label="Buka lokasi '+esc(u.nama)+' di Google Maps" title="Buka di Google Maps"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a></div>':'')+
     '</article>';
 }
 
@@ -111,8 +109,7 @@ function kartuRingkas(u){
   return '<article class="card kartu-ringkas">'+
     '<div class="foto">'+(foto?'<img src="'+esc(foto)+'" alt="Foto '+esc(u.nama)+'" loading="lazy">':esc((u.nama||"?")[0]))+'</div>'+
     '<div class="isi"><span class="kat">'+esc(u.kategori)+'</span><h2>'+esc(u.nama)+'</h2>'+
-    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+
-    (u.alamat?'<p class="alamat"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> '+esc(u.alamat)+'</p>':'')+'</div>'+
+    (u.deskripsi?'<p class="desk">'+esc(u.deskripsi)+'</p>':'')+'</div>'+
     '<div class="aksi"><button class="btn b-map pilih-umkm" type="button" data-id="'+esc(u.id)+'">Lihat informasi lengkap</button></div></article>';
 }
 
