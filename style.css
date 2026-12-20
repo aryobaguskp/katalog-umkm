@@ -60,6 +60,17 @@ li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid
 .info{padding:40px 0;text-align:center;color:var(--abu)}
 footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
 
+@media(min-width:701px){
+  .grid{max-width:860px;margin:0 auto}
+  .kartu-ringkas{display:grid;grid-template-areas:"foto isi pilih" "foto isi lokasi";grid-template-columns:minmax(160px,220px) minmax(0,1fr) 180px;grid-template-rows:1fr auto}
+  .kartu-ringkas>.foto{grid-area:foto;aspect-ratio:auto;min-height:180px}
+  .kartu-ringkas>.isi{grid-area:isi}
+  .kartu-ringkas>.aksi:nth-last-child(2){grid-area:pilih}
+  .kartu-ringkas>.aksi:last-child{grid-area:lokasi}
+  .kartu-ringkas>.aksi{padding:8px 12px 0 0}
+  .kartu-ringkas>.aksi:last-child{padding-bottom:12px}
+}
+
 @media(max-width:700px){
   main{padding:16px 12px 36px}
   .grid{gap:14px}
