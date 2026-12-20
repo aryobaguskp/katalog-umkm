@@ -22,13 +22,15 @@ nav a[aria-current="page"]{background:#fff;color:var(--hijau)}
 .prosa p{margin:6px 0}
 .prosa ul,.prosa ol{list-style:revert;border:0;margin:8px 0;padding-left:22px}
 .prosa li{display:list-item;border:0;padding:3px 0}
+#tentang{position:relative;isolation:isolate;background:#eef3e9}
+#tentang:before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("foto/logo-universitas-17-agustus.png");background-repeat:no-repeat;background-position:center 165px;background-size:min(70vw,340px);opacity:.12;pointer-events:none}
 .tentang-wrap{padding:32px 16px 48px}
-.tentang-hero{padding:30px 34px;margin-bottom:20px;border:1px solid var(--garis);border-left:5px solid var(--hijau2);border-radius:14px;background:linear-gradient(120deg,#e8f1e4,#fff)}
+.tentang-hero{padding:30px 34px;margin-bottom:20px;border:1px solid var(--garis);border-left:5px solid var(--hijau2);border-radius:14px;background:linear-gradient(120deg,rgba(232,241,228,.94),rgba(255,255,255,.94))}
 .tentang-eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--hijau2);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .tentang-hero h1{font-size:clamp(28px,4vw,36px);margin-bottom:8px}
 .tentang-hero>p:last-child{max-width:60ch;margin:0;color:var(--abu);font-size:17px}
 .tentang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tentang-card{padding:22px;background:#fff;border:1px solid var(--garis);border-radius:12px;box-shadow:0 4px 14px rgba(31,77,43,.05)}
+.tentang-card{padding:22px;background:rgba(255,255,255,.94);border:1px solid var(--garis);border-radius:12px;box-shadow:0 4px 14px rgba(31,77,43,.05)}
 .tentang-card h2{font-size:20px;margin:10px 0 8px}
 .tentang-card p{margin:0;color:var(--abu)}
 .tentang-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e8f1e4;color:var(--hijau2);font-size:17px}
