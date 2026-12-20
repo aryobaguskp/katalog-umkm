@@ -69,6 +69,11 @@ footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
   .kartu-ringkas>.aksi:last-child{grid-area:lokasi}
   .kartu-ringkas>.aksi{align-items:center;padding:8px 12px 0 0}
   .kartu-ringkas>.aksi:last-child{padding-bottom:12px}
+  .menu-carousel{max-width:800px;margin:0 auto}
+  .kartu-menu{display:grid;grid-template-areas:"foto isi" "foto aksi";grid-template-columns:minmax(160px,200px) minmax(0,1fr);grid-template-rows:1fr auto}
+  .kartu-menu>.menu-foto{grid-area:foto;aspect-ratio:auto;height:150px;min-height:0}
+  .kartu-menu>.isi{grid-area:isi}
+  .kartu-menu>.aksi{grid-area:aksi;padding:8px 16px 16px 0}
 }
 
 .kartu-ringkas>.aksi .btn{width:100%;height:48px;min-height:48px;justify-content:center;white-space:nowrap;font-size:13px;line-height:1.2;padding:6px 8px}
