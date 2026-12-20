@@ -107,6 +107,7 @@ footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
   .tools{padding:10px 12px}
   .tools input{min-height:46px}
   .chip{min-height:40px}
+  #tentang:before{transform:translate3d(0,0,0);will-change:transform}
   .tentang-wrap{padding:22px 12px 36px}
   .tentang-grid,.langkah-list{grid-template-columns:minmax(0,1fr)}
   .tentang-pesan{grid-column:auto}
