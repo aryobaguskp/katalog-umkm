@@ -123,6 +123,24 @@ footer{padding:20px 16px;text-align:center;font-size:13px;color:var(--abu)}
   .top{position:sticky;top:0;z-index:30}
   .bar{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
   .brand{font-size:18px}
+  .kartu-ringkas{
+    display:grid;
+    grid-template-columns:96px minmax(0,1fr);
+    grid-template-areas:"foto isi" "pilih pilih" "lokasi lokasi";
+  }
+  .kartu-ringkas>.foto{grid-area:foto;aspect-ratio:1;height:auto;min-height:0;align-self:start}
+  .kartu-ringkas>.isi{grid-area:isi;min-width:0;padding:12px}
+  .kartu-ringkas>.aksi{align-items:stretch;padding:0 12px 8px}
+  .kartu-ringkas>.aksi:nth-last-child(2){grid-area:pilih}
+  .kartu-ringkas>.aksi:last-child{grid-area:lokasi;padding-bottom:12px}
+  .kartu-menu{
+    display:grid;
+    grid-template-columns:96px minmax(0,1fr);
+    grid-template-areas:"foto isi" "aksi aksi";
+  }
+  .kartu-menu>.menu-foto{grid-area:foto;aspect-ratio:1;height:auto;min-height:0;align-self:start}
+  .kartu-menu>.isi{grid-area:isi;min-width:0;padding:12px}
+  .kartu-menu>.aksi{grid-area:aksi;padding:0 12px 12px}
   .nav-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:21px;cursor:pointer}
   nav#menu-utama{position:fixed;top:0;left:0;z-index:32;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(82vw,320px);height:100vh;height:100dvh;padding:18px;background:var(--hijau);box-shadow:8px 0 24px rgba(0,0,0,.2);overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s}
   body.menu-terbuka nav#menu-utama{transform:translateX(0);visibility:visible}

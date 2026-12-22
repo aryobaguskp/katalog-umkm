@@ -66,6 +66,18 @@ function nomorWA(n){
 function linkWA(n,teks){const x=nomorWA(n);return x?"https://wa.me/"+x+"?text="+encodeURIComponent(teks):""}
 function linkAman(u){return /^https?:\/\//i.test(u||"")?u:""}
 function fotoAman(u){return u&&!/^(javascript|data|vbscript):/i.test(u)?u:""}
+function fotoGagal(e){
+  const img=e.target;
+  if(!img.matches(".foto img")) return;
+  const wadah=img.parentElement;
+  const kartuUsaha=img.closest(".kartu-ringkas");
+  if(kartuUsaha){
+    const nama=kartuUsaha.querySelector("h2").textContent.trim();
+    wadah.textContent=Array.from(nama)[0]||"?";
+  } else if(wadah.classList.contains("menu-foto")){
+    wadah.innerHTML='<i class="fa-solid fa-utensils" aria-hidden="true"></i>';
+  }
+}
 function rupiah(h){
   const n=Number(String(h).replace(/\D/g,""));
   return n>0?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n):esc(h);
@@ -193,9 +205,11 @@ $("daftar").addEventListener("click",e=>{
   const tombol=e.target.closest(".pilih-umkm");
   if(tombol) bukaDetail(tombol.dataset.id);
 });
+$("daftar").addEventListener("error",fotoGagal,true);
 $("detail-umkm").addEventListener("click",e=>{
   if(e.target.closest(".kembali")) kembaliDaftar();
 });
+$("detail-umkm").addEventListener("error",fotoGagal,true);
 const menuMobile=window.matchMedia("(max-width: 600px)");
 $("nav-toggle").addEventListener("click",()=>setMenuBuka(!document.body.classList.contains("menu-terbuka"),true));
 $("nav-close").addEventListener("click",()=>setMenuBuka(false,true));
