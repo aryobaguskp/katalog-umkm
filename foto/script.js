@@ -2,7 +2,7 @@ const CONFIG = {
   NAMA_DESA: "Desa Asempapak",
   // Latar halaman Beranda. Isi dengan alamat gambar, misalnya "foto/beranda.jpg".
   // Kosongkan untuk memakai warna dasar (ubah di style.css, variabel --latar-beranda).
-  BACKGROUND_BERANDA: "foto/desa2.jpg",
+  BACKGROUND_BERANDA: "foto/beranda.jpg",
   // Tempel tautan CSV dari Google Sheets (File > Bagikan > Publikasikan ke web).
   // Biarkan kosong untuk melihat data contoh.
   // Cara termudah: isi SHEET_ID dengan kode panjang dari alamat Google Sheets
